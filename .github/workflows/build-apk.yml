@@ -18,10 +18,17 @@ jobs:
           distribution: temurin
           java-version: '11'
 
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.5.3'
+      - name: Install Flutter manually
+        run: |
+          git clone https://github.com/flutter/flutter.git --branch stable --depth 1
+          echo "$(pwd)/flutter/bin" >> $GITHUB_PATH
+          echo "FLUTTER_ROOT=$(pwd)/flutter" >> $GITHUB_ENV
+
+      - name: Check Flutter version
+        run: flutter --version
+
+      - name: Accept licenses
+        run: yes | flutter doctor --android-licenses
 
       - name: Install dependencies
         run: flutter pub get
